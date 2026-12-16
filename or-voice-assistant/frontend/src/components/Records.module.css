@@ -1,0 +1,37 @@
+/* Shared by LabsView, InstrumentsView and InfoView. */
+.card { padding: 22px 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.title { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
+.dim { color: var(--dim); font-size: 15px; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 19px; }
+.table th { text-align: left; font-weight: 500; font-size: 14px; color: var(--dim); padding: 0 12px 8px 0; }
+.table td { padding: 11px 12px 11px 0; border-top: 1px solid var(--line); }
+.num { font-variant-numeric: tabular-nums; font-weight: 550; }
+.unit { font-weight: 400; color: var(--dim); font-size: 15px; }
+.flag { margin-left: 10px; font-size: 13px; font-weight: 650; padding: 2px 8px; border-radius: 4px; background: var(--warn-bg); color: var(--warn); }
+
+.list { list-style: none; display: grid; gap: 8px; }
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ok);
+  border-radius: 8px;
+}
+.item[data-status='in_use'] { border-left-color: var(--accent); }
+.item[data-status='attention'] { border-left-color: var(--warn); background: var(--warn-bg); }
+.item[data-status='fault'] { border-left-color: var(--crit); background: var(--crit-bg); }
+.itemName { font-size: 19px; font-weight: 550; }
+.status { font-size: 14px; white-space: nowrap; color: var(--ok); }
+.status[data-status='in_use'] { color: var(--accent); }
+.status[data-status='attention'] { color: var(--warn); font-weight: 650; }
+.status[data-status='fault'] { color: var(--crit); font-weight: 650; }
+
+.facts { display: grid; gap: 0; }
+.fact { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 19px; }
+.fact:first-child { border-top: none; }
+.fact dt { color: var(--dim); font-size: 16px; }
+.fact[data-emphasis='true'] dd { color: var(--warn); font-weight: 650; }

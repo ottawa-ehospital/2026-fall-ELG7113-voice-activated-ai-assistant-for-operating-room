@@ -1,0 +1,3 @@
+# Optional: a dedicated offline translator (faster and lighter than asking the LLM to translate).
+# Install, then run: python scripts/install_translation_models.py
+argostranslate>=1.9
