@@ -1,0 +1,86 @@
+.wrap { display: flex; flex-direction: column; gap: 12px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  height: min(66vh, 680px);
+  min-height: 420px;
+}
+
+.pane {
+  position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  grid-column: 2;
+}
+.pane[data-focused='true'] { grid-column: 1; grid-row: 1 / span 3; border-color: var(--accent); }
+
+.tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(11, 17, 21, 0.8);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pane[data-focused='true'] .tag { border-color: var(--accent); color: var(--accent); }
+
+.readout {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  color: var(--dim);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.gl { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.gl:active { cursor: grabbing; }
+
+/* A cross-section keeps its real-world proportions inside whatever cell it is given. */
+.box {
+  --aspect: 1;
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--aspect)));
+  aspect-ratio: var(--aspect);
+  transition: transform 0.25s ease;
+  transform-origin: center;
+  cursor: pointer;
+}
+.mpr { width: 100%; height: 100%; display: block; image-rendering: auto; }
+.vline, .hline { position: absolute; background: rgba(92, 195, 221, 0.55); pointer-events: none; }
+.vline { top: 0; bottom: 0; width: 1px; }
+.hline { left: 0; right: 0; height: 1px; }
+
+.single {
+  display: grid;
+  place-items: center;
+  height: min(62vh, 620px);
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tiltStage { width: 100%; height: 100%; display: grid; place-items: center; perspective: 900px; touch-action: none; cursor: grab; }
+.tilt { max-width: 82%; max-height: 90%; transition: transform 0.25s ease; user-select: none; box-shadow: 0 0 40px rgba(92, 195, 221, 0.12); }
+
+.controls { display: flex; align-items: center; gap: 12px; }
+.slider { flex: 1; accent-color: var(--accent); height: 28px; }
+.check { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); white-space: nowrap; cursor: pointer; }
+.hint { color: var(--dim); font-size: 14px; }
+.note { padding: 40px 20px; color: var(--dim); text-align: center; border: 1px dashed var(--line); border-radius: 10px; }

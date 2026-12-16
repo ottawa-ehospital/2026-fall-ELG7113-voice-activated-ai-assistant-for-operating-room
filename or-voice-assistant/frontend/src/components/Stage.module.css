@@ -1,0 +1,16 @@
+.stage { min-height: 0; }
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 320px;
+  padding: 40px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--dim);
+}
+.empty h2 { font-size: 24px; font-weight: 600; color: var(--text); }
+.empty ul { margin-top: 10px; list-style: none; display: grid; gap: 6px; font-size: 17px; }

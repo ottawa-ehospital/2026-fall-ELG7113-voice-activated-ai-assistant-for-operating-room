@@ -1,0 +1,12 @@
+.log { min-height: 0; display: flex; flex-direction: column; }
+.heading { font-size: 15px; font-weight: 550; color: var(--dim); margin-bottom: 8px; }
+.list { list-style: none; display: grid; gap: 8px; overflow-y: auto; }
+
+.entry { padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.entry[data-ok='false'] { border-color: var(--warn); }
+.said { font-size: 13px; color: var(--dim); }
+.reply { margin-top: 3px; font-size: 16px; line-height: 1.35; }
+.meta { margin-top: 4px; font-size: 12px; color: var(--dim); }
+.notice { margin-top: 2px; font-size: 12px; color: var(--warn); }
+
+.translated { font-size: 13px; color: var(--accent); }
