@@ -1,0 +1,62 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Dark by default: ORs are dimmed and bright screens cost the team their night vision. */
+:root {
+  --bg: #0b1115;
+  --panel: #121a20;
+  --panel-raised: #1a252d;
+  --line: #27343e;
+  --text: #e9eff3;
+  --dim: #92a3ae;
+  --accent: #5cc3dd;
+  --accent-soft: rgba(92, 195, 221, 0.18);
+  --ok: #6fd09a;
+  --warn: #f2b84b;
+  --warn-bg: rgba(242, 184, 75, 0.12);
+  --crit: #ff7a6b;
+  --crit-bg: rgba(255, 122, 107, 0.12);
+  --rad: 8px;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body { min-height: 100vh; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+  background: var(--panel-raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #06232b; }
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--panel-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--dim); }

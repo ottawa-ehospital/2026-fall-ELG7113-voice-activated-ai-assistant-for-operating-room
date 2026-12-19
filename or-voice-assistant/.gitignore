@@ -1,0 +1,20 @@
+# dependencies / build
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# env + local data (the demo database and synthetic images are regenerated on startup)
+.env
+backend/data/*.db
+backend/data/images/
+backend/vosk_models/*
+!backend/vosk_models/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
